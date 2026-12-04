@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        margin: 0;
+        padding: 10px 14px;
+        width: 260px;
+        font: 13px/1.4 system-ui, sans-serif;
+        color: #202124;
+        background: #fff;
+      }
+      #status {
+        font-weight: 600;
+      }
+      #status.error {
+        color: #b3261e;
+      }
+      #url {
+        margin-top: 4px;
+        font-size: 11px;
+        color: #5f6368;
+        overflow-wrap: anywhere;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          color: #e8eaed;
+          background: #292a2d;
+        }
+        #status.error {
+          color: #f2b8b5;
+        }
+        #url {
+          color: #9aa0a6;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="status">Copying…</div>
+    <div id="url"></div>
+    <script src="popup.js"></script>
+  </body>
+</html>

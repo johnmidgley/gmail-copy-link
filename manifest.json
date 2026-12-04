@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Gmail Copy Email Link",
+  "version": "1.0.0",
+  "description": "Copies a direct link to the email you are viewing in Gmail, including in split view.",
+  "permissions": ["clipboardWrite"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Open an email in Gmail to copy its link",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/grey16.png",
+      "32": "icons/grey32.png",
+      "48": "icons/grey48.png",
+      "128": "icons/grey128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+L"
+      },
+      "description": "Copy a link to the open email"
+    }
+  }
+}
